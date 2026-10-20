@@ -154,6 +154,9 @@ class MachineBackupMixin:
         """
         started = time.monotonic()
         binding = await self.resolve_binding(workspace_id)
+        if not binding.files_backup:
+            # Its owner chose so; the last backup stays as it was.
+            return
         session = session or self._cached_session(binding.computer_id)
         ordered, layouts, sweep = [workspace_id], {}, None
         if getattr(session, "sandbox", None):
